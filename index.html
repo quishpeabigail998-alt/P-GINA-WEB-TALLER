@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TALLER QUISHPE - Cajas Fuertes y Puertas Blindadas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" xintegrity="sha512-Fo3jXp2gJ3/7LzP2cO8Kq22p5P9U+s5QnF/JvU5wX5uJkKj1t3l3a4T5u0F4o6p5P9f5d1E0d8O4h9h/R+1Sg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #F8F9FA; }
+        .bg-security-blue { background-color: #4285F4; }
+        .bg-accent-blue { background-color: #1967d2; }
+        .text-accent-blue { color: #1967d2; }
+        .text-security-blue { color: #4285F4; }
+        .bg-light-blue-bg { background-color: #e8f0fe; }
+        .bg-dark-gray { background-color: #37474F; }
+        .text-dark-gray { color: #37474F; }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            padding: 2.5rem;
+            border-radius: 0.75rem;
+            max-width: 90%;
+            width: 500px;
+            text-align: center;
+        }
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: none;
+            background-color: #1967d2;
+            color: white;
+            padding: 1rem;
+            border-radius: 50%;
+            z-index: 99;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .scroll-top-btn:hover {
+            background-color: #4285F4;
+            transform: translateY(-5px);
+        }
+
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 100px;
+            z-index: 99;
+            background-color: #25D366;
+            color: white;
+            font-size: 2.5rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            text-decoration: none;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="text-dark-gray">
+
+    <header class="bg-dark-gray text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <span class="text-xl md:text-2xl font-bold text-security-blue">Taller Quishpe</span>
+            </a>
+            <nav class="hidden md:flex space-x-6 items-center">
+                <button onclick="showSection('inicio')" class="text-lg hover:text-security-blue transition duration-300">Inicio</button>
+                <button onclick="showSection('nosotros')" class="text-lg hover:text-security-blue transition duration-300">Nosotros</button>
+                <button onclick="showSection('productos')" class="text-lg hover:text-security-blue transition duration-300">Productos</button>
+                <button onclick="showSection('servicios')" class="text-lg hover:text-security-blue transition duration-300">Servicios</button>
+                <button onclick="showSection('clientes')" class="text-lg hover:text-security-blue transition duration-300">Clientes</button>
+                <button onclick="showSection('contacto')" class="bg-accent-blue text-white font-semibold py-2 px-4 rounded-full hover:bg-security-blue hover:text-white transition duration-300">Contáctenos</button>
+            </nav>
+            <button id="mobile-menu-btn" class="md:hidden text-2xl">☰</button>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden bg-dark-gray/90 text-white text-center py-2 space-y-2">
+            <button onclick="showSection('inicio')" class="block py-2">Inicio</button>
+            <button onclick="showSection('nosotros')" class="block py-2">Nosotros</button>
+            <button onclick="showSection('productos')" class="block py-2">Productos</button>
+            <button onclick="showSection('servicios')" class="block py-2">Servicios</button>
+            <button onclick="showSection('clientes')" class="block py-2">Clientes</button>
+            <button onclick="showSection('contacto')" class="block bg-accent-blue text-white font-semibold py-2 mx-4 rounded-full">Contáctenos</button>
+        </div>
+    </header>
+
+    <main>
+        
+        <section id="inicio" class="content-section relative min-h-screen flex items-center justify-center p-6 bg-cover bg-center bg-white">
+            <div class="relative text-center text-dark-gray mt-16 md:mt-0 p-6 md:p-12 rounded-lg shadow-xl max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">SEGURIDAD QUE PROTEGE TU PATRIMONIO</h1>
+                <p class="text-lg md:text-2xl mb-6">En Taller Quishpe, somos especialistas en la fabricación de equipos de seguridad de alta calidad. Protegemos su patrimonio con productos robustos y hechos a la medida.</p>
+                <button onclick="showSection('contacto')" class="bg-accent-blue text-white font-semibold text-lg md:text-xl py-3 px-8 rounded-full shadow-lg hover:bg-security-blue transition duration-300 transform hover:scale-105">Solicita una Asesoría Gratuita</button>
+            </div>
+        </section>
+
+        <section id="nosotros" class="content-section py-16 hidden bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-dark-gray mb-12">NUESTRA IDENTIDAD</h2>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-light-blue-bg p-8 rounded-lg shadow-md border-b-4 border-security-blue">
+                        <h3 class="text-3xl font-bold text-security-blue mb-4">Misión</h3>
+                        <p class="text-dark-gray text-lg">Ser el taller líder en fabricación y mantenimiento de equipos de seguridad industrial, superando las expectativas del cliente a través de la excelencia artesanal y la innovación tecnológica.</p>
+                    </div>
+                    <div class="bg-light-blue-bg p-8 rounded-lg shadow-md border-b-4 border-security-blue">
+                        <h3 class="text-3xl font-bold text-security-blue mb-4">Visión</h3>
+                        <p class="text-dark-gray text-lg">Convertirnos en un referente nacional en seguridad industrial, reconocidos por nuestra calidad, confiabilidad y compromiso con la protección del patrimonio de nuestros clientes.</p>
+                    </div>
+                    <div class="bg-light-blue-bg p-8 rounded-lg shadow-md border-b-4 border-security-blue">
+                        <h3 class="text-3xl font-bold text-security-blue mb-4">Valores</h3>
+                        <ul class="list-disc list-inside text-dark-gray text-lg text-left inline-block">
+                            <li><span class="font-semibold">Calidad:</span> Excelencia en cada producto.</li>
+                            <li><span class="font-semibold">Integridad:</span> Honestidad y transparencia en todo.</li>
+                            <li><span class="font-semibold">Innovación:</span> Búsqueda de soluciones avanzadas.</li>
+                            <li><span class="font-semibold">Confianza:</span> Relaciones duraderas y fiables.</li>
+                            <li><span class="font-semibold">Servicio al Cliente:</span> Prioridad en tus necesidades.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="productos" class="content-section py-16 hidden bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-dark-gray mb-12">NUESTROS PRODUCTOS</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="relative bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="h-64 flex items-center justify-center p-4 bg-light-blue-bg">
+                            <img src="https://via.placeholder.com/600x400/ECEFF1/37474F" alt="Imagen de un archivador antifuego de metal">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-dark-gray mb-2">Archivadores Antifuego</h3>
+                            <p class="text-gray-600">Proteja sus documentos más importantes contra el fuego. Nuestros archivadores están fabricados para resistir altas temperaturas y mantener su información a salvo.</p>
+                        </div>
+                    </div>
+                    <div class="relative bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="h-64 flex items-center justify-center p-4 bg-light-blue-bg">
+                            <img src="https://via.placeholder.com/600x400/ECEFF1/37474F" alt="Imagen de un chaleco de seguridad para cajero automático">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-dark-gray mb-2">Chalecos de Seguridad para Cajeros</h3>
+                            <p class="text-gray-600">Chalecos de acero con relleno de concreto diseñados para proteger cajeros automáticos contra explosiones y ataques.</p>
+                        </div>
+                    </div>
+                    <div class="relative bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="h-64 flex items-center justify-center p-4 bg-light-blue-bg">
+                            <img src="https://via.placeholder.com/600x400/ECEFF1/37474F" alt="Imagen de una caja fuerte de acero moderna">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-dark-gray mb-2">Cajas Fuertes</h3>
+                            <p class="text-gray-600">Fabricadas con acero de alta densidad y sistemas de cerradura avanzados, nuestras cajas fuertes ofrecen la máxima protección para sus objetos de valor.</p>
+                        </div>
+                    </div>
+                    <div class="relative bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="h-64 flex items-center justify-center p-4 bg-light-blue-bg">
+                           <img src="https://via.placeholder.com/600x400/ECEFF1/37474F" alt="Imagen de una puerta de bóveda con múltiples cerraduras">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-dark-gray mb-2">Puertas de Bóveda</h3>
+                            <p class="text-gray-600">Diseñadas para bancos, cooperativas y joyerías, nuestras puertas de bóveda son un obstáculo impenetrable contra intentos de robo. Concreto y acero sólido.</p>
+                        </div>
+                    </div>
+                    <div class="relative bg-white rounded-lg shadow-lg overflow-hidden group">
+                        <div class="h-64 flex items-center justify-center p-4 bg-light-blue-bg">
+                           <img src="https://via.placeholder.com/600x400/ECEFF1/37474F" alt="Imagen de una robusta puerta blindada de acero">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-dark-gray mb-2">Puertas Blindadas</h3>
+                            <p class="text-gray-600">Proteja su hogar o negocio con puertas blindadas fabricadas a la medida. Con un nivel de seguridad superior a las puertas convencionales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios" class="content-section py-16 hidden bg-light-blue-bg">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-dark-gray mb-12">NUESTROS SERVICIOS</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-md border-t-4 border-security-blue hover:shadow-xl transition duration-300">
+                        <div class="flex justify-center mb-4">
+                            <span class="text-5xl text-security-blue">🛠️</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-center text-dark-gray mb-3">Fabricación a la Medida</h3>
+                        <p class="text-center">Creamos equipos de seguridad adaptados a sus necesidades específicas. Nos encargamos de la medición, diseño y producción para una integración perfecta.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md border-t-4 border-security-blue hover:shadow-xl transition duration-300">
+                        <div class="flex justify-center mb-4">
+                            <span class="text-5xl text-security-blue">🔧</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-center text-dark-gray mb-3">Instalación Profesional</h3>
+                        <p class="text-center">Nuestro equipo de expertos se encarga de la instalación de cada producto en su local o residencia, garantizando que cada pieza funcione a la perfección.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-md border-t-4 border-security-blue hover:shadow-xl transition duration-300">
+                        <div class="flex justify-center mb-4">
+                            <span class="text-5xl text-security-blue">🔩</span>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-center text-dark-gray mb-3">Mantenimiento y Reparación</h3>
+                        <p class="text-center">Ofrecemos servicios de mantenimiento para asegurar el correcto funcionamiento de sus equipos de seguridad. También realizamos reparaciones y mejoras en sistemas existentes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="clientes" class="content-section py-16 hidden bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-bold text-dark-gray mb-12">NUESTROS CLIENTES CONFÍAN EN NOSOTROS</h2>
+                <div class="flex flex-wrap justify-center items-center space-x-8 md:space-x-12">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Logo_Cooperativa_JEP.svg/1200px-Logo_Cooperativa_JEP.svg.png" alt="Logo de Cooperativa JEP" class="h-16 md:h-20 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition duration-300">
+                    <img src="https://coacvirgendelcisne.fin.ec/wp-content/uploads/2021/08/logo-virgen-del-cisne-2021.png" alt="Logo de Cooperativa Virgen del Cisne" class="h-16 md:h-20 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition duration-300">
+                </div>
+                 <p class="mt-8 text-lg font-semibold text-gray-700">Y muchos otros que han confiado su seguridad a nuestra calidad artesanal.</p>
+            </div>
+        </section>
+
+        <section id="contacto" class="content-section py-16 bg-dark-gray text-white hidden">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-5xl font-bold text-security-blue mb-4">CONTACTE CON NOSOTROS</h2>
+                <p class="text-lg md:text-xl mb-8">Estamos listos para proteger lo que más importa. Contáctenos para una evaluación y cotización sin compromiso.</p>
+                
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-6 md:space-y-0 md:space-x-12 mb-10">
+                    <div class="flex items-center space-x-3 text-security-blue">
+                        <i class="fas fa-phone-alt text-2xl"></i>
+                        <a href="tel:0987414321" class="text-lg hover:underline text-white">0987414321</a>
+                    </div>
+                    <div class="flex items-center space-x-3 text-security-blue">
+                        <i class="fas fa-envelope text-2xl"></i>
+                        <a href="mailto:quishpeabigail998@gmail.com" class="text-lg hover:underline text-white">quishpeabigail998@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="max-w-xl mx-auto text-center">
+                    <p class="mb-4">O visítenos en nuestro taller:</p>
+                    <p class="font-bold text-lg">Av. Argentina, Pasaje Alberto Quishpe, San Carlos de Alangasí</p>
+                    <a href="https://maps.app.goo.gl/hPMExwt4xLdfQWdp7" target="_blank" class="mt-4 inline-block bg-accent-blue text-white font-semibold py-2 px-6 rounded-full hover:bg-security-blue hover:text-white transition duration-300">Ver en el mapa</a>
+                </div>
+            </div>
+        </section>
+
+        <div id="messageModal" class="modal">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <p id="modal-text" class="text-lg"></p>
+                <button id="modal-ok-btn" class="mt-4 bg-dark-gray text-white py-2 px-6 rounded-full hover:bg-security-blue transition duration-300">Aceptar</button>
+            </div>
+        </div>
+
+        <button id="scrollTopBtn" class="scroll-top-btn">
+            <span class="text-2xl">⬆️</span>
+        </button>
+
+        <a href="https://wa.me/593987414321" target="_blank" class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelectorAll('#mobile-menu button');
+            const modal = document.getElementById('messageModal');
+            const closeBtn = document.querySelector('.close-button');
+            const okBtn = document.getElementById('modal-ok-btn');
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            const sections = document.querySelectorAll('.content-section');
+
+            // Initial state: show only the 'inicio' section
+            sections.forEach(section => {
+                if (section.id === 'inicio') {
+                    section.classList.remove('hidden');
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+
+            // Show a specific section and hide the others
+            window.showSection = function(sectionId) {
+                sections.forEach(section => {
+                    if (section.id === sectionId) {
+                        section.classList.remove('hidden');
+                    } else {
+                        section.classList.add('hidden');
+                    }
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top after changing section
+            }
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            function showModal(message) {
+                document.getElementById('modal-text').textContent = message;
+                modal.style.display = 'flex';
+            }
+
+            closeBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            okBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            window.addEventListener('click', (event) => {
+                if (event.target == modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollTopBtn.style.display = 'block';
+                } else {
+                    scrollTopBtn.style.display = 'none';
+                }
+            });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
